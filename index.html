@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account</title>
+    <style>
+        body {
+            background: pink;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 300px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: hotpink;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Create Account</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="createAccount()">Sign Up</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+function createAccount() {
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let message = document.getElementById("message");
+
+    if (password.length < 10) {
+        message.innerHTML = "Password must be at least 10 characters.";
+        message.style.color = "red";
+        return; 
+    }
+
+    if (!/\d/.test(password)) {
+        message.innerHTML = "Password must contain at least one number.";
+        message.style.color = "red";
+        return;
+    }
+
+    message.innerHTML = "Account created successfully 🎉";
+    message.style.color = "green";
+}
+</script>
+
+</body>
+</html>
